@@ -1,5 +1,19 @@
 # Printer Server
 
+## TL;DR
+
+- **What it is:** a secure REST API for printing to a printer on your local network from the internet. It uses a Go backend with login tokens, Redis, Nginx with HTTPS, and FRP to reach the printer's network.
+- **Install on the server (Ubuntu):**
+  ```bash
+  sudo apt install git -y
+  cd ~ && git clone https://github.com/jpfranca-br/printer-server.git
+  cd printer-server && chmod +x *.sh && ./setup.sh
+  ```
+  Answer **YES** to "install Printer Server" to get everything.
+- **On a machine next to the printer:** copy the `frpc.toml` the setup prints, then run `./frpc -c ./frpc.toml`.
+- **Create a user:** `./usermanager add <username> <password>`
+- **Print:** `POST /auth` with your username and password to get a token, then `POST /print` with the token and the message. See [Usage Instructions](#usage-instructions).
+
 ## Overview
 The Printer Server is a powerful tool for managing print requests efficiently and securely over TCP. Designed with modularity and scalability in mind, this project combines modern technologies like **Go**, **NGINX**, **Redis**, and **FRP** to deliver a reliable and easy-to-use printing solution.
 
